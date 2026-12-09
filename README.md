@@ -157,7 +157,9 @@ mkdir -p ~/completeness/results
 # To stay up-to-date with the GGML public repo:
 ## Merge from ggerganov/ repo
 git checkout master
-git pull origin master --no-rebase
+
+git pull ggml master --no-rebase
+
 # Manually resolve merges (or do in Merge editor in VS code), then do:
 git add .
 git commit
