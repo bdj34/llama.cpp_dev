@@ -27,11 +27,7 @@ procedure ::= "\"segmental_colectomy\"" | "\"partial_colectomy\"" | "\"right_hem
 # Segments actually removed. "entire_colon" stands alone for a total colectomy; "not_documented"
 # when the notes name a procedure but no segment.
 segments ::= "[" segment (", " segment){0,7} "]"
-<<<<<<< HEAD
-segment  ::= "\"cecum\"" | "\"ascending_colon\"" | "\"hepatic_flexure\"" | "\"transverse_colon\"" | "\"splenic_flexure\"" | "\"descending_colon\"" | "\"sigmoid_colon\"" | "\"rectum\"" | "\"terminal_ileum\"" | "\"entire_colon\"" | "\"not_documented\""
-=======
 segment  ::= "\"cecum\"" | "\"ascending_colon\"" | "\"transverse_colon\"" | "\"descending_colon\"" | "\"sigmoid_colon\"" | "\"rectum\"" | "\"terminal_ileum\"" | "\"entire_colon\"" | "\"not_documented\""
->>>>>>> vinci_repo/master
 
 surgDate   ::= "\"" year ( "-" mm ( "-" dd )? )? "\"" | "\"unknown\""
 dateApprox ::= ("\"exact\"" | "\"unknown\""
@@ -52,8 +48,4 @@ nonzero ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
 
 thinkText ::= ([^<] | "<" [^c] | "<c" [^h] | "<ch" [^a] | "<cha" [^n] | "<chan" [^n] | "<chann" [^e] | "<channe" [^l] | "<channel" [^|] | "<channel|" [^>])*
 
-<<<<<<< HEAD
-ws ::= [ \t\n]*
-=======
 ws ::= [ \t\n]?
->>>>>>> vinci_repo/master

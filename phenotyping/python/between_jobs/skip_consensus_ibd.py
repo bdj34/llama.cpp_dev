@@ -2,11 +2,8 @@
 """
 skip_consensus_ibd.py -- pre-filter the reviewer job with the two small models' agreement.
 
-<<<<<<< HEAD
-=======
 # NOTE (2026-09-04): This elevates any IBD: yes from either reviewer to gemma-4-31B
 
->>>>>>> vinci_repo/master
 ACTUAL CALL:
 ./skip_consensus_ibd.py --path1 /data/models/results/ibd/gemma4-26-A4-nonThinking/rep1 --path2 /data/models/results/ibd/qwen3.6-35-A3-nonThinking/rep2 --out-dir /data/models/results/ibd_rerun/gemma4-31B-thinking/rep3
 
@@ -63,10 +60,7 @@ PROG = Path(__file__).name
 UNSETTLED_IBD  = {"uncertain"}                            # ibd:               "yes" | "no" | "uncertain"
 UNSETTLED_DATE = {"unknown"}                              # diagnosis_date
 UNSETTLED_LOC  = {"not_documented", "not_applicable"}     # montreal_location
-<<<<<<< HEAD
-=======
 CROHNS_DX = {"crohns_disease"}                            # Escalate all crohn's for montreal location classification
->>>>>>> vinci_repo/master
 
 # Values that mean "the note did not say", for fields where that should NOT block agreement.
 # Only used by a rule wrapped in lenient() -- none are by default.
@@ -116,35 +110,24 @@ def same_presence(a, b):
     """yes/yes agrees; no, not_documented agree with each other; yes against either escalates."""
     return (a == b == "yes") or (a in ABSENT and b in ABSENT)
 
-<<<<<<< HEAD
-=======
 # Possibly temporary function to escalate all except those that are both no
 def negative_agreement(a, b):
     return a == b == "no"
 negative_agreement.policy_escalates = {"yes"}
->>>>>>> vinci_repo/master
 
 # Fields both answers must agree on, whatever the verdict. ("no"/"uncertain" bodies carry only
 # ibd + diagnosis + confidence, so only those three can go here.) The verdict must match
 # EXACTLY, and "uncertain" goes to the reviewer regardless -- even two "uncertain"s.
 AGREE_ALWAYS = [
-<<<<<<< HEAD
-    ("ibd", settled(exact, UNSETTLED_IBD)),
-=======
     #("ibd", settled(exact, UNSETTLED_IBD)),
     ("ibd", negative_agreement),
->>>>>>> vinci_repo/master
     # ("diagnosis",  exact),   # NOTE: on a "no"/"uncertain" answer this is the NON-IBD diagnosis
 ]
 
 # Additional fields to agree on when BOTH models said ibd="yes". Anything left out is ignored;
 # a field a rule asks about but that is missing counts as a disagreement.
 AGREE_IF_YES = [
-<<<<<<< HEAD
-    ("diagnosis", exact),
-=======
     ("diagnosis", settled(exact, CROHNS_DX)),
->>>>>>> vinci_repo/master
     # Year only, and an "unknown" date never forms consensus even against another "unknown" --
     # the prompt sends approximate dates to date_approximate, so those land on the reviewer.
     ("diagnosis_date", settled(same_year, UNSETTLED_DATE)),

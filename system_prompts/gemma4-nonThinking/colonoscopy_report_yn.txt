@@ -14,8 +14,4 @@ Format your answer exactly like this:
 Answer: {Yes or No}
 <turn|>
 <|turn>user
-<<<<<<< HEAD
 Text:\n
-=======
-Text:\n
->>>>>>> vinci_repo/master

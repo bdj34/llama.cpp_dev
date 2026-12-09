@@ -57,11 +57,7 @@ EMPTY_AGREES = True
 CONFIDENCE_RANK = {"low": 0, "medium": 1, "high": 2, "certain": 3}
 # Set to "medium"/"high"/etc. to ALSO require EVERY entry of both answers be at least that
 # confident before an ID can be skipped; None = confidence does not affect agreement.
-<<<<<<< HEAD
-MIN_CONFIDENCE = None
-=======
 MIN_CONFIDENCE = "medium"
->>>>>>> vinci_repo/master
 
 
 def exact(a, b):
