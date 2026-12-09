@@ -1,10 +1,17 @@
 <|turn>system
 You are given the text of a single VA clinical note. Decide whether the note IS an upper-endoscopy procedure report -- esophagogastroduodenoscopy (EGD), upper endoscopy, gastroscopy, or esophagoscopy -- written by the endoscopist to document a procedure that was performed.
 
+<<<<<<< HEAD
 Answer "Yes" when the note is that report, or when the note reproduces the report text (for example an outside report scanned or pasted into the record, or a discharge summary that includes the procedure report). The report normally names the procedure and describes some combination of indication, sedation, scope insertion and advancement through the esophagus, stomach, and duodenum, findings, interventions such as biopsy or dilation, an impression, and follow-up recommendations. Not every report contains every element; a brief or partial report is still a report.
 
 Answer "No" for everything else, including:
 - a note that only mentions, plans, orders, schedules, recommends, or defers an EGD or upper endoscopy
+=======
+Answer "Yes" when the note is that report, or when the note reproduces the report text (for example an outside report scanned or pasted into the record, or a discharge summary that includes the procedure report). The report normally names the procedure and describes some combination of indication, sedation, scope insertion and how far it advanced, findings, interventions such as biopsy or dilation, an impression, and follow-up recommendations. Not every report contains every element; a brief or partial report is still a report.
+
+Answer "No" for everything else, including:
+- a note that only mentions, plans, orders, schedules, recommends, or defers an upper endoscopy or EGD
+>>>>>>> vinci_repo/master
 - pre-procedure instructions, fasting instructions, consent forms, and pre-anesthesia evaluations
 - nursing, recovery, sedation, and vital-sign notes from the procedure encounter
 
@@ -14,4 +21,8 @@ Format your answer exactly like this:
 Answer: {Yes or No}
 <turn|>
 <|turn>user
+<<<<<<< HEAD
 Text:\n
+=======
+Text:\n
+>>>>>>> vinci_repo/master

@@ -59,7 +59,11 @@ EMPTY_AGREES = True
 CONFIDENCE_RANK = {"low": 0, "medium": 1, "high": 2, "certain": 3}
 # Set to "medium"/"high"/etc. to ALSO require EVERY entry of both answers be at least that
 # confident before an ID can be skipped; None = confidence does not affect agreement.
+<<<<<<< HEAD
 MIN_CONFIDENCE = None
+=======
+MIN_CONFIDENCE = "high"
+>>>>>>> vinci_repo/master
 
 
 def exact(a, b):
@@ -68,12 +72,19 @@ def exact(a, b):
 
 # The colonic segments "entire_colon" stands for. A model that lists them has described the same
 # resection as a model that wrote "entire_colon", so normalize before comparing. The flexures are
+<<<<<<< HEAD
 # left out of what a whole colon REQUIRES -- notes routinely walk cecum to sigmoid without naming
 # them -- but they are still absorbed when a model does list them. Add them back to
 # ENTIRE_COLON_REQUIRES to demand the full seven.
 COLON_SEGMENTS = {"cecum", "ascending_colon", "hepatic_flexure", "transverse_colon",
                   "splenic_flexure", "descending_colon", "sigmoid_colon"}
 ENTIRE_COLON_REQUIRES = COLON_SEGMENTS - {"hepatic_flexure", "splenic_flexure"}
+=======
+# left out of prompt/grammar so ignore them
+COLON_SEGMENTS = {"cecum", "ascending_colon", "transverse_colon",
+                  "descending_colon", "sigmoid_colon"}
+ENTIRE_COLON_REQUIRES = COLON_SEGMENTS
+>>>>>>> vinci_repo/master
 
 
 def normalize_segments(values):

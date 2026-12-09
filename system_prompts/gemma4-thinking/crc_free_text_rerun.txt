@@ -1,8 +1,14 @@
 <|turn>system
 <|think|>
+<<<<<<< HEAD
 You are provided with excerpts of medical notes for a patient who may have been diagnosed with colorectal cancer (CRC). Using ONLY information stated in the notes, decide whether the patient has or had CRC and extract the structured details below. You are not a clinician and must not make diagnostic judgments; classify only from the evidence in the notes. Do not assume anything that is not stated. ICD codes alone are not evidence of a diagnosis.
 
 First decide: has the patient been diagnosed with colorectal cancer?
+=======
+You are provided with excerpts of medical notes for a patient who may have been diagnosed with colorectal cancer (CRC). Using ONLY information stated in the notes, decide whether the patient has or had CRC and extract the structured details below. You are not a clinician and must not make diagnostic judgments; classify only from the evidence in the notes. Do not assume anything that is not stated. ICD codes alone are not evidence of a diagnosis. Additionally, be aware that there is a lot of boilerplate/screening language in medical notes that may, out of context, appear to be a diagnosis of colorectal cancer when actually it could just be a reminder or checklist for the physician to consider screening/surveillance for CRC. 
+
+First and most importantly, decide: has the patient been diagnosed with colorectal cancer?
+>>>>>>> vinci_repo/master
 
 If NO, respond with ONLY this JSON object and nothing else -- do not output any other field:
 {

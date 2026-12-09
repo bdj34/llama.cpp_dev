@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """
+<<<<<<< HEAD
 extract_EGD_report_YN.py -- inputs for the `egd_report_yn` gate.
 
 One input per candidate note. gemma-4-26-A4 answers Yes/No to "is this an EGD
 procedure report", and the Yes IDs become the whitelist that between_jobs/extract_egd_event.py
+=======
+extract_EGD_report_YN.py -- inputs for the `EGD_report_yn` gate.
+
+One input per candidate note. gemma-4-26-A4 answers Yes/No to "is this an EGD
+procedure report", and the Yes IDs become the whitelist that extract_EGD_event.py
+>>>>>>> vinci_repo/master
 reads with --whitelist.
 
 A model gate rather than a TIU document-title whitelist on purpose: titles drift over time
@@ -23,7 +30,11 @@ Newlines are escaped to a literal backslash-n because data-extraction.cpp splits
 '\n' (one record per line) and calls convertEscapedNewlines() on each record itself.
 
     ./extract_EGD_report_YN.py --buckets /data/note_buckets \
+<<<<<<< HEAD
         --out-dir /data/models/inputs/egd_report_yn
+=======
+        --out-dir /data/models/inputs/EGD_report_yn
+>>>>>>> vinci_repo/master
 """
 import argparse
 import bisect
@@ -103,19 +114,32 @@ def _near_anchor(anchors, d, window_days):
 
 
 def main():
+<<<<<<< HEAD
     ap = argparse.ArgumentParser(description="Build egd_report_yn gate inputs.")
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--buckets", help="dir of bucket_*.csv.gz note buckets")
     src.add_argument("--notes", help="single notes CSV")
     ap.add_argument("--out-dir", default="egd_report_yn_inputs")
     ap.add_argument("--max-chars", type=int, default=8000,
+=======
+    ap = argparse.ArgumentParser(description="Build EGD_report_yn gate inputs.")
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--buckets", help="dir of bucket_*.csv.gz note buckets")
+    src.add_argument("--notes", help="single notes CSV")
+    ap.add_argument("--out-dir", default="EGD_report_yn_inputs")
+    ap.add_argument("--max-chars", type=int, default=4000,
+>>>>>>> vinci_repo/master
                     help="head+tail budget per note. This is the throughput knob: the system "
                          "prompt is prefilled once and shared across sequences, so cost is "
                          "note tokens alone. A report identifies itself in its opening lines "
                          "and its impression, so this can go lower if the corpus demands it.")
     ap.add_argument("--path-csv", help="pathology CSV; only PatientICN/SpecimenTakenDate are read")
     ap.add_argument("--cpt-csv", help="CPT CSV: PatientICN, CPT_date")
+<<<<<<< HEAD
     ap.add_argument("--window-days", type=int, default=20,
+=======
+    ap.add_argument("--window-days", type=int, default=10,
+>>>>>>> vinci_repo/master
                     help="keep a note only if it falls within this many days of a pathology "
                          "specimen date or an EGD CPT date")
     args = ap.parse_args()
@@ -130,11 +154,19 @@ def main():
 
     anchors, path_note_ids = _load_anchor_dates(args.path_csv, args.cpt_csv)
     if anchors:
+<<<<<<< HEAD
         print(f"[egd_report_yn] anchors for {len(anchors):,} patients; keeping notes "
               f"within +/-{args.window_days}d of a specimen or CPT date; excluding "
               f"{len(path_note_ids):,} pathology notes", file=sys.stderr)
     else:
         print("[egd_report_yn] WARNING: no --path-csv/--cpt-csv, so every note "
+=======
+        print(f"[EGD_report_yn] anchors for {len(anchors):,} patients; keeping notes "
+              f"within +/-{args.window_days}d of a specimen or CPT date; excluding "
+              f"{len(path_note_ids):,} pathology notes", file=sys.stderr)
+    else:
+        print("[EGD_report_yn] WARNING: no --path-csv/--cpt-csv, so every note "
+>>>>>>> vinci_repo/master
               "matching the prefilter is submitted to the gate", file=sys.stderr)
 
     source = _iter_buckets(Path(args.buckets)) if args.buckets else _iter_single_csv(Path(args.notes))
@@ -170,7 +202,11 @@ def main():
 
     in_w.close()
     id_w.close()
+<<<<<<< HEAD
     print(f"[egd_report_yn] {n_seen:,} notes seen ({n_path:,} were pathology reports, "
+=======
+    print(f"[EGD_report_yn] {n_seen:,} notes seen ({n_path:,} were pathology reports, "
+>>>>>>> vinci_repo/master
           f"dropped) -> {n_near:,} in window "
           f"-> {n_kept:,} named an upper endoscopy "
           f"({100.0 * n_kept / max(n_seen, 1):.2f}% of corpus) -> {outdir}", file=sys.stderr)
