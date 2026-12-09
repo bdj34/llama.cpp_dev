@@ -1,0 +1,16 @@
+# Gemma-4 NON-THINKING colectomy<->CRC relationship grammar for patients routed by
+# route_colectomy_crc.py.
+# Pair with system_prompts/gemma4-nonThinking/colectomy_crc.txt (--promptFormat gemma4-nonThinking).
+
+root ::= answer
+
+answer ::= ("{\n"
+  "  \"relationship\": " rel ",\n"
+  "  \"confidence\": " conf "\n"
+  "}")
+
+rel  ::= "\"colectomy_for_crc\"" | "\"crc_found_at_colectomy\"" | "\"unrelated_crc_first\"" | "\"unrelated_colectomy_first\"" | "\"uncertain\"" | "\"no_crc\"" | "\"no_colectomy\"" | "\"neither\""
+conf ::= "\"low\"" | "\"medium\"" | "\"high\"" | "\"certain\""
+
+
+ws ::= [ \t\n]{0,2}
