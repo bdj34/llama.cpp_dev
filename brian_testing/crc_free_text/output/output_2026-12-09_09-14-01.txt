@@ -1,0 +1,5 @@
+{\n  "crc": "yes",\n  "confidence": "certain",\n  "diagnosis_date": "2019-01",\n  "date_approximate": "exact",\n  "anatomical_site": "sigmoid_colon",\n  "detection_mode": "not_documented",\n  "stage_ajcc": "unknown",\n  "stage_t": "T3",\n  "stage_n": "N1",\n  "stage_m": "M0",\n  "care_setting": "not_documented"\n}<turn|>	1
+{\n  "crc": "yes",\n  "confidence": "certain",\n  "diagnosis_date": "2018",\n  "date_approximate": "exact",\n  "anatomical_site": "colon_nos",\n  "detection_mode": "not_documented",\n  "stage_ajcc": "IV",\n  "stage_t": "not_documented",\n  "stage_n": "not_documented",\n  "stage_m": "M1",\n  "care_setting": "not_documented"\n}<turn|>	2
+{\n  "crc": "no",\n  "confidence": "certain"\n}<turn|>	3
+{\n  "crc": "yes",\n  "confidence": "certain",\n  "diagnosis_date": "unknown",\n  "date_approximate": "before 2020",\n  "anatomical_site": "rectum",\n  "detection_mode": "not_documented",\n  "stage_ajcc": "unknown",\n  "stage_t": "T2",\n  "stage_n": "N0",\n  "stage_m": "M0",\n  "care_setting": "not_documented"\n}<turn|>	4
+{\n  "crc": "no",\n  "confidence": "medium"\n}<turn|>	5

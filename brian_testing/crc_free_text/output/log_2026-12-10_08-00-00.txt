@@ -1,0 +1,197 @@
+[34m0.00.352.992[0m [35mW model has unused tensor blk.40.hc_attn_norm.weight (size = 32768 bytes) -- ignoring[0m
+[34m0.00.352.997[0m [35mW model has unused tensor blk.40.hc_attn_up.weight (size = 2228224 bytes) -- ignoring[0m
+[34m0.00.353.010[0m [35mW model has unused tensor blk.40.hc_attn_down_inject.weight (size = 2263040 bytes) -- ignoring[0m
+[34m0.00.353.047[0m [35mW model has unused tensor blk.40.hc_ffn_norm.weight (size = 32768 bytes) -- ignoring[0m
+[34m0.00.353.050[0m [35mW model has unused tensor blk.40.hc_ffn_up.weight (size = 2228224 bytes) -- ignoring[0m
+[34m0.00.353.062[0m [35mW model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 2263040 bytes) -- ignoring[0m
+[34m0.00.353.106[0m [35mW model has unused tensor blk.40.attn_q.weight (size = 17825792 bytes) -- ignoring[0m
+[34m0.00.353.120[0m [35mW model has unused tensor blk.40.attn_k.weight (size = 1114112 bytes) -- ignoring[0m
+[34m0.00.353.134[0m [35mW model has unused tensor blk.40.attn_v.weight (size = 1114112 bytes) -- ignoring[0m
+[34m0.00.353.153[0m [35mW model has unused tensor blk.40.attn_output.weight (size = 8912896 bytes) -- ignoring[0m
+[34m0.00.353.163[0m [35mW model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring[0m
+[34m0.00.353.166[0m [35mW model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring[0m
+[34m0.00.353.169[0m [35mW model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring[0m
+[34m0.00.353.180[0m [35mW model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring[0m
+[34m0.00.353.190[0m [35mW model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring[0m
+[34m0.00.353.194[0m [35mW model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring[0m
+[34m0.00.353.196[0m [35mW model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring[0m
+[34m0.00.353.207[0m [35mW model has unused tensor blk.40.ffn_down_exps.weight (size = 285212672 bytes) -- ignoring[0m
+[34m0.00.353.230[0m [35mW model has unused tensor blk.40.ffn_gate_exps.weight (size = 285212672 bytes) -- ignoring[0m
+[34m0.00.353.244[0m [35mW model has unused tensor blk.40.ffn_up_exps.weight (size = 285212672 bytes) -- ignoring[0m
+[34m0.00.353.259[0m [35mW model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring[0m
+[34m0.00.353.272[0m [35mW model has unused tensor blk.40.ffn_gate_shexp.weight (size = 1114112 bytes) -- ignoring[0m
+[34m0.00.353.283[0m [35mW model has unused tensor blk.40.ffn_up_shexp.weight (size = 1114112 bytes) -- ignoring[0m
+[34m0.00.353.294[0m [35mW model has unused tensor blk.40.ffn_down_shexp.weight (size = 1114112 bytes) -- ignoring[0m
+[34m0.00.353.308[0m [35mW model has unused tensor blk.40.nextn.eh_proj.weight (size = 8912896 bytes) -- ignoring[0m
+[34m0.00.353.322[0m [35mW model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring[0m
+[34m0.00.353.325[0m [35mW model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring[0m
+[34m0.00.353.329[0m [35mW model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring[0m
+[34m0.00.353.332[0m [35mW model has unused tensor blk.40.nextn.hc_head_down.weight (size = 2228224 bytes) -- ignoring[0m
+[34m0.00.353.346[0m [35mW model has unused tensor blk.40.nextn.hc_head_up.weight (size = 2228224 bytes) -- ignoring[0m
+[34m0.11.593.653[0m [32mI [0mcmn          init: llama threadpool init, n_threads = 8
+[34m0.11.716.670[0m [32mI [0m[32mNow printing the external prompt file ./brian_testing/crc_free_text/example_inputs.txt[0m
+
+[34m0.11.716.792[0m [32mI [0m
+
+[34m0.11.718.699[0m [32mI [0mSystem prompt: <|im_start|>system
+Reasoning effort is set to low.
+
+You are provided with excerpts of medical notes for a patient who may have been diagnosed with colorectal cancer (CRC). Using ONLY information stated in the notes, decide whether the patient has or had CRC and extract the structured details below. You are not a clinician and must not make diagnostic judgments; classify only from the evidence in the notes. Do not assume anything that is not stated. ICD codes alone are not evidence of a diagnosis.
+
+First decide: has the patient been diagnosed with colorectal cancer?
+
+If NO, respond with ONLY this JSON object and nothing else -- do not output any other field:
+{
+  "crc": "no",
+  "confidence": "low" | "medium" | "high" | "certain"
+}
+
+If YES, respond with ONLY this JSON object and nothing else, with exactly these keys, in this order:
+
+{
+  "crc": "yes",
+  "confidence": "low" | "medium" | "high" | "certain" -- your confidence in the crc answer.
+  "diagnosis_date": the date of CRC diagnosis at the precision the notes give it -- "YYYY", "YYYY-MM", or "YYYY-MM-DD" -- or "unknown". Use this ONLY for a specific stated date (a definite year counts). If the date is only approximate, put "unknown" here and use date_approximate.
+  "date_approximate": "exact" when diagnosis_date holds the date. Otherwise the approximate form: "during 1990s" (a decade), "before 1989", "after 2001", or a range "1960-1965" (also use a range when notes give conflicting years). Use "unknown" if there is no date information at all.
+  "anatomical_site": location of the primary tumor -- one of "cecum", "ascending_colon", "hepatic_flexure", "transverse_colon", "splenic_flexure", "descending_colon", "sigmoid_colon", "rectosigmoid", "rectum", "right_colon" or "left_colon" (only a side is stated), "colon_nos" (colon, subsite not specified), "non_colon_primary", or "not_documented". Report the site of ORIGIN, not a metastatic site.
+  "detection_mode": how the cancer was found -- "screen_detected" (found at a screening/surveillance colonoscopy), "symptomatic" (found while working up symptoms such as bleeding, anemia, pain, or weight loss), or "not_documented".
+  "stage_ajcc": overall AJCC stage group -- "0", "I", "II", "III", "IV", "unknown", or "not_documented".
+  "stage_t": primary tumor category -- "Tis", "T0", "T1", "T2", "T3", "T4", "T4a", "T4b", "TX", or "not_documented".
+  "stage_n": regional lymph node category -- "N0", "N1", "N1a", "N1b", "N1c", "N2", "N2a", "N2b", "NX", or "not_documented".
+  "stage_m": distant metastasis category -- "M0", "M1", "M1a", "M1b", "M1c", "MX", or "not_documented".
+  "care_setting": where the CRC was DIAGNOSED -- "VA", "external" (non-VA/community), or "not_documented".
+}
+
+Rules:
+- Use "not_documented" (or "unknown") whenever the notes do not state a field. Never guess or infer a value.
+- "certain" confidence is only for an explicit, unambiguous CRC diagnosis (or clear absence) in the notes.
+<|im_end|>
+<|im_start|>user
+Excerpts:
+
+[34m0.11.718.917[0m [32mI [0mmain: Simulating parallel requests from clients:
+[34m0.11.718.919[0m [32mI [0mmain: n_parallel = 1, n_sequences = 5, cont_batching = 1, system tokens = 862
+[34m0.11.718.919[0m [32mI [0m
+[34m0.11.718.919[0m [32mI [0mmain: Evaluating the system prompt ...
+[34m0.12.266.238[0m [32mI [0m
+[34m0.12.266.241[0m [32mI [0mProcessing requests ...
+
+[34m0.12.266.645[0m [32mI [0mmain: clearing the KV cache
+[34m0.12.266.859[0m [32mI [0mClient   0, Patient 1, seq    0, started decoding ...
+[34m0.32.063.847[0m [32mI [0m[31mGrammar runaway (hit n_predict=1000 without EOG), ID 1 -> queued grammar-free retry[0m
+[34m0.32.064.462[0m [32mI [0m
+Input:
+[36mOncology Follow-Up | 14 Mar 2019
+Patient is a 67-year-old male presenting for follow-up of colorectal adenocarcinoma diagnosed in January 2019 following colonoscopy and subsequent surgical resection. Pathology confirmed pT3N1M0 adenocarcinoma of the sigmoid colon. Patient completed 6 cycles of FOLFOX without significant toxicity. CEA trending down. Surveillance colonoscopy scheduled in 12 months.<|im_end|>
+<|im_start|>assistant
+<think>
+[33mThe user provided a medical excerpt. There's no explicit question. I should respond helpfully — perhaps summarize, or ask what they need. Best approach: acknowledge and offer analysis, maybe provide a structured summary and note key clinical points. Let me give a concise structured summary and ask what they'd like (e.g., coding, note refinement, patient education, next steps).
+
+Let me think about clinical accuracy: 67-year-old male, CRC diagnosed Jan 2019 via colonoscopy, surgical resection, path pT3N1M0 = Stage III (T3N1M0 is Stage IIIB in AJCC 8th edition). Completed 6 cycles adjuvant FOLFOX. CEA trending down. Surveillance colonoscopy in 12 months.
+
+Note: AJCC 8th edition: T3N1a/b M0 = Stage IIIB. T3N1c = Stage IIIC. So stage III (IIIB likely).
+
+Also note: standard surveillance colonoscopy at 1 year post-resection, then based on findings. CEA every 3-6 months for stage II/III for 2 years (per NCCN). Adjuvant chemo duration for stage III: 3 vs 6 months — IDEA trial; 6 cycles (3 months) of CAPOX non-inferior for low-risk stage III; FOLFOX 6 cycles = 3 months is standard for many. Actually "6 cycles of FOLFOX" = 3 months (q2wk). That's consistent with IDEA for low-risk stage III (T1-3N1). Good.
+
+I'll present a summary and offer options. Keep it reasonably concise.</think>## Summary of the Excerpt
+
+**Patient:** 67-year-old male
+**Visit type:** Oncology follow-up, 14 Mar 2019
+
+| Element | Detail |
+|---|---|
+| Diagnosis | Colorectal adenocarcinoma, **sigmoid colon** |
+| Date of diagnosis | January 2019 |
+| Initial detection | Colonoscopy → surgical resection |
+| Pathologic stage | **pT3N1M0** → AJCC Stage III (Stage IIIB in AJCC 8th ed.) |
+| Adjuvant therapy | Completed 6 cycles FOLFOX (≈3 months, q2wk) — no significant toxicity |
+| Tumor marker | CEA trending down (favorable treatment response) |
+| Plan | Surveillance colonoscopy in 12 months |
+
+## Clinical Notes Worth Flagging
+
+- **Stage III, T3N1** falls into the "low-risk" category (T1–3, N1) per IDEA collaboration, where **3 months of adjuvant chemotherapy** is a standard, non-inferior option — so 6 cycles of FOLFOX is consistent with current practice rather than a deviation.
+- **CEA trend** is a useful adjunct; a documented pre-op baseline and post-op nadir would strengthen the note.
+- **Surveillance cadence** typically also includes CEA every 3–6 months for ~2–3 years in stage III disease, plus CT imaging per protocol — not mentioned in this excerpt.
+- **Adjuvant completion status/tolerance** and any consideration of MMR/MSI testing (increasingly standard in all CRC) are not addressed here.
+
+## How can I help with this?
+
+I can, for example:
+- Rewrite or expand it into a full SOAP note
+- Draft the surveillance plan / follow-up schedule
+- Convert to patient-friendly language
+- Extract structured data (ICD-10, CPT, staging codes)
+- Review for internal consistency or documentation gaps
+
+Let me know what you need. *(This is documentation/educational support, not clinical decision-making.)*
+
+Note: I don't see a question attached to this excerpt — just let me know what you'd like done with it.
+
+## Summary of the Excerpt
+
+**Patient:** 67-year-old male
+**Visit:** Oncology follow-up, 14 Mar 2019
+
+| Element | Detail |
+|---|---|
+| Diagnosis | Colorectal adenocarcinoma, **sigmoid colon** |
+| Diagnosed | January 2019 |
+| Detection | Colonoscopy → surgical resection |
+| Pathologic stage | **pT3N1M0** → AJCC Stage III (Stage IIIB, AJCC 8th ed.) |
+| Adjuvant therapy | Completed 6 cycles FOLFOX (≈3 months, q2wk); no significant toxicity |
+| Tumor marker | CEA trending down |[0m
+[34m0.32.064.465[0m [32mI [0m[32mJust completed: Patient: 1, sequence   0 of   5, prompt:  111 tokens, response: 1000 tokens, time: 19.80 seconds, speed 56.12 t/s[0m
+
+[34m0.32.064.799[0m [32mI [0mmain: clearing the KV cache
+[34m0.32.064.923[0m [32mI [0mClient   0, Patient 1, seq    5, started decoding ... (grammar-free retry)
+[34m0.47.958.423[0m [32mI [0m
+Input:
+[36mOncology Follow-Up | 14 Mar 2019
+Patient is a 67-year-old male presenting for follow-up of colorectal adenocarcinoma diagnosed in January 2019 following colonoscopy and subsequent surgical resection. Pathology confirmed pT3N1M0 adenocarcinoma of the sigmoid colon. Patient completed 6 cycles of FOLFOX without significant toxicity. CEA trending down. Surveillance colonoscopy scheduled in 12 months.<|im_end|>
+<|im_start|>assistant
+<think>
+[33mThe user provided a medical excerpt. There's no explicit question. I should respond helpfully — perhaps summarize, or ask what they need. Best approach: acknowledge and offer analysis, maybe provide a structured summary and note key clinical points. Let me give a concise structured summary and ask what they'd like (e.g., coding, note refinement, patient education, next steps).
+
+Let me think about clinical accuracy: 67-year-old male, CRC diagnosed Jan 2019 via colonoscopy, surgical resection, path pT3N1M0 = Stage III (T3N1M0 is Stage IIIB in AJCC 8th edition). Completed 6 cycles adjuvant FOLFOX. CEA trending down. Surveillance colonoscopy in 12 months.
+
+Note: AJCC 8th edition: T3N1a/b M0 = Stage IIIB. T3N1c = Stage IIIC. So stage III (IIIB likely).
+
+Also note: standard surveillance colonoscopy at 1 year post-resection, then based on findings. CEA every 3-6 months for stage II/III for 2 years (per NCCN). Adjuvant chemo duration for stage III: 3 vs 6 months — IDEA trial; 6 cycles (3 months) of CAPOX non-inferior for low-risk stage III; FOLFOX 6 cycles = 3 months is standard for many. Actually "6 cycles of FOLFOX" = 3 months (q2wk). That's consistent with IDEA for low-risk stage III (T1-3N1). Good.
+
+I'll present a summary and offer options. Keep it reasonably concise.</think>## Summary of the Excerpt
+
+**Patient:** 67-year-old male
+**Visit type:** Oncology follow-up, 14 Mar 2019
+
+| Element | Detail |
+|---|---|
+| Diagnosis | Colorectal adenocarcinoma, **sigmoid colon** |
+| Date of diagnosis | January 2019 |
+| Initial detection | Colonoscopy → surgical resection |
+| Pathologic stage | **pT3N1M0** → AJCC Stage III (Stage IIIB in AJCC 8th ed.) |
+| Adjuvant therapy | Completed 6 cycles FOLFOX (≈3 months, q2wk) — no significant toxicity |
+| Tumor marker | CEA trending down (favorable treatment response) |
+| Plan | Surveillance colonoscopy in 12 months |
+
+## Clinical Notes Worth Flagging
+
+- **Stage III, T3N1** falls into the "low-risk" category (T1–3, N1) per IDEA collaboration, where **3 months of adjuvant chemotherapy** is a standard, non-inferior option — so 6 cycles of FOLFOX is consistent with current practice rather than a deviation.
+- **CEA trend** is a useful adjunct; a documented pre-op baseline and post-op nadir would strengthen the note.
+- **Surveillance cadence** typically also includes CEA every 3–6 months for ~2–3 years in stage III disease, plus CT imaging per protocol — not mentioned in this excerpt.
+- **Adjuvant completion status/tolerance** and any consideration of MMR/MSI testing (increasingly standard in all CRC) are not addressed here.
+
+## How can I help with this?
+
+I can, for example:
+- Rewrite or expand it into a full SOAP note
+- Draft the surveillance plan / follow-up schedule
+- Convert to patient-friendly language
+- Extract structured data (ICD-10, CPT, staging codes)
+- Review for internal consistency or documentation gaps
+
+Let me know what you need.<|im_end|>[0m
+[34m0.47.958.430[0m [32mI [0m[32mJust completed: Patient: 1, sequence   5 of   5, prompt:  111 tokens, response:  801 tokens, time: 15.89 seconds, speed 57.38 t/s[0m
+
+[34m0.47.959.034[0m [32mI [0mmain: clearing the KV cache
+[34m0.47.959.419[0m [32mI [0mClient   0, Patient 2, seq    1, started decoding ...

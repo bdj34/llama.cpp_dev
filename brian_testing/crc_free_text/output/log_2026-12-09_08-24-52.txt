@@ -1,0 +1,173 @@
+[34m0.02.324.015[0m [32mI [0mcmn          init: llama threadpool init, n_threads = 8
+[34m0.02.391.896[0m [32mI [0m[32mNow printing the external prompt file ./brian_testing/crc_free_text/example_inputs.txt[0m
+
+[34m0.02.392.035[0m [32mI [0m
+
+[34m0.02.394.603[0m [32mI [0mSystem prompt: <|im_start|>system
+You are provided with excerpts of medical notes for a patient who may have been diagnosed with colorectal cancer (CRC). Using ONLY information stated in the notes, decide whether the patient has or had CRC and extract the structured details below. You are not a clinician and must not make diagnostic judgments; classify only from the evidence in the notes. Do not assume anything that is not stated. ICD codes alone are not evidence of a diagnosis.
+
+First decide: has the patient been diagnosed with colorectal cancer?
+
+If NO, respond with ONLY this JSON object and nothing else -- do not output any other field:
+{
+  "crc": "no",
+  "confidence": "low" | "medium" | "high" | "certain"
+}
+
+If YES, respond with ONLY this JSON object and nothing else, with exactly these keys, in this order:
+
+{
+  "crc": "yes",
+  "confidence": "low" | "medium" | "high" | "certain" -- your confidence in the crc answer.
+  "diagnosis_date": the date of CRC diagnosis at the precision the notes give it -- "YYYY", "YYYY-MM", or "YYYY-MM-DD" -- or "unknown". Use this ONLY for a specific stated date (a definite year counts). If the date is only approximate, put "unknown" here and use date_approximate.
+  "date_approximate": "exact" when diagnosis_date holds the date. Otherwise the approximate form: "during 1990s" (a decade), "before 1989", "after 2001", or a range "1960-1965" (also use a range when notes give conflicting years). Use "unknown" if there is no date information at all.
+  "anatomical_site": location of the primary tumor -- one of "cecum", "ascending_colon", "hepatic_flexure", "transverse_colon", "splenic_flexure", "descending_colon", "sigmoid_colon", "rectosigmoid", "rectum", "right_colon" or "left_colon" (only a side is stated), "colon_nos" (colon, subsite not specified), "non_colon_primary", or "not_documented". Report the site of ORIGIN, not a metastatic site.
+  "detection_mode": how the cancer was found -- "screen_detected" (found at a screening/surveillance colonoscopy), "symptomatic" (found while working up symptoms such as bleeding, anemia, pain, or weight loss), or "not_documented".
+  "stage_ajcc": overall AJCC stage group -- "0", "I", "II", "III", "IV", "unknown", or "not_documented".
+  "stage_t": primary tumor category -- "Tis", "T0", "T1", "T2", "T3", "T4", "T4a", "T4b", "TX", or "not_documented".
+  "stage_n": regional lymph node category -- "N0", "N1", "N1a", "N1b", "N1c", "N2", "N2a", "N2b", "NX", or "not_documented".
+  "stage_m": distant metastasis category -- "M0", "M1", "M1a", "M1b", "M1c", "MX", or "not_documented".
+  "care_setting": where the CRC was DIAGNOSED -- "VA", "external" (non-VA/community), or "not_documented".
+}
+
+Rules:
+- Use "not_documented" (or "unknown") whenever the notes do not state a field. Never guess or infer a value.
+- "certain" confidence is only for an explicit, unambiguous CRC diagnosis (or clear absence) in the notes.
+<|im_end|>
+<|im_start|>user
+Excerpts:
+
+[34m0.02.395.062[0m [32mI [0mmain: Simulating parallel requests from clients:
+[34m0.02.395.068[0m [32mI [0mmain: n_parallel = 1, n_sequences = 5, cont_batching = 1, system tokens = 853
+[34m0.02.395.069[0m [32mI [0m
+[34m0.02.395.069[0m [32mI [0mmain: Evaluating the system prompt ...
+[34m0.02.936.814[0m [32mI [0m
+[34m0.02.936.816[0m [32mI [0mProcessing requests ...
+
+[34m0.02.937.106[0m [32mI [0mmain: clearing the KV cache
+[34m0.02.937.438[0m [32mI [0mClient   0, Patient 1, seq    0, started decoding ...
+[34m0.05.196.272[0m [32mI [0m
+Input:
+[36mOncology Follow-Up | 14 Mar 2019
+Patient is a 67-year-old male presenting for follow-up of colorectal adenocarcinoma diagnosed in January 2019 following colonoscopy and subsequent surgical resection. Pathology confirmed pT3N1M0 adenocarcinoma of the sigmoid colon. Patient completed 6 cycles of FOLFOX without significant toxicity. CEA trending down. Surveillance colonoscopy scheduled in 12 months.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+[33m{
+  "crc": "yes",
+  "confidence": "certain",
+  "diagnosis_date": "2019-01",
+  "date_approximate": "exact",
+  "anatomical_site": "sigmoid_colon",
+  "detection_mode": "screen_detected",
+  "stage_ajcc": "III",
+  "stage_t": "T3",
+  "stage_n": "N1",
+  "stage_m": "M0",
+  "care_setting": "not_documented"
+}<|im_end|>[0m
+[34m0.05.196.281[0m [32mI [0m[32mJust completed: Patient: 1, sequence   0 of   5, prompt:  113 tokens, response:  122 tokens, time:  2.26 seconds, speed 104.02 t/s[0m
+
+[34m0.05.196.676[0m [32mI [0mmain: clearing the KV cache
+[34m0.05.197.423[0m [32mI [0mClient   0, Patient 2, seq    1, started decoding ...
+[34m0.07.097.248[0m [32mI [0m
+Input:
+[36mInfusion Center Note | 02 Aug 2021
+Patient here for cycle 4 of FOLFIRI + bevacizumab for metastatic CRC. Originally diagnosed with colon cancer in 2018, now with liver mets identified on CT abdomen in June 2021. Tolerating treatment reasonably well, mild neuropathy noted. Port flushed without issue. Next cycle in 14 days.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+[33m{
+  "crc": "yes",
+  "confidence": "certain",
+  "diagnosis_date": "2018",
+  "date_approximate": "unknown",
+  "anatomical_site": "colon_nos",
+  "detection_mode": "not_documented",
+  "stage_ajcc": "IV",
+  "stage_t": "not_documented",
+  "stage_n": "not_documented",
+  "stage_m": "M1",
+  "care_setting": "not_documented"
+}<|im_end|>[0m
+[34m0.07.097.252[0m [32mI [0m[32mJust completed: Patient: 2, sequence   1 of   5, prompt:   99 tokens, response:  122 tokens, time:  1.90 seconds, speed 116.28 t/s[0m
+
+[34m0.07.097.533[0m [32mI [0mmain: clearing the KV cache
+[34m0.07.098.063[0m [32mI [0mClient   0, Patient 3, seq    2, started decoding ...
+[34m0.07.551.148[0m [32mI [0m
+Input:
+[36mGI Consult | 29 Oct 2022
+58-year-old female referred for colonoscopy screening given family history of colorectal cancer in first-degree relatives (mother diagnosed with colon cancer age 72, brother with rectal polyps). Patient herself has no known diagnosis of CRC. Colonoscopy today revealed sigmoid diverticulosis and two tubular adenomas removed — no malignancy. Lynch syndrome testing ordered. Repeat colonoscopy in 3 years.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+[33m{
+  "crc": "no",
+  "confidence": "certain"
+}<|im_end|>[0m
+[34m0.07.551.151[0m [32mI [0m[32mJust completed: Patient: 3, sequence   2 of   5, prompt:  106 tokens, response:   20 tokens, time:  0.45 seconds, speed 277.77 t/s[0m
+
+[34m0.07.551.291[0m [32mI [0mmain: clearing the KV cache
+[34m0.07.551.604[0m [32mI [0mClient   0, Patient 4, seq    3, started decoding ...
+[34m0.09.401.764[0m [32mI [0m
+Input:
+[36mSurgical Discharge Summary | 11 Feb 2020
+Patient underwent low anterior resection with diverting loop ileostomy for adenocarcinoma of the rectum. Procedure uncomplicated. Final pathology: pT2N0M0, margins clear. Patient to follow up with colorectal surgery in 2 weeks and medical oncology for adjuvant therapy discussion. Ileostomy reversal anticipated at 3 months.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+[33m{
+  "crc": "yes",
+  "confidence": "certain",
+  "diagnosis_date": "unknown",
+  "date_approximate": "before 2020",
+  "anatomical_site": "rectum",
+  "detection_mode": "not_documented",
+  "stage_ajcc": "II",
+  "stage_t": "T2",
+  "stage_n": "N0",
+  "stage_m": "M0",
+  "care_setting": "not_documented"
+}<|im_end|>[0m
+[34m0.09.401.767[0m [32mI [0m[32mJust completed: Patient: 4, sequence   3 of   5, prompt:  100 tokens, response:  121 tokens, time:  1.85 seconds, speed 119.43 t/s[0m
+
+[34m0.09.401.934[0m [32mI [0mmain: clearing the KV cache
+[34m0.09.402.287[0m [32mI [0mClient   0, Patient 5, seq    4, started decoding ...
+[34m0.09.845.851[0m [32mI [0m
+Input:
+[36mPrimary Care Visit | 05 May 2023
+Annual wellness exam. PMH per chart. Medications reviewed and reconciled. Patient reports fatigue and mild weight loss over past 3 months. ICD-10 problem list includes C18.7, hypertension, and type 2 diabetes. Referred to GI for evaluation. Labs ordered including CBC, CMP, TSH. Follow up in 4 weeks or sooner if symptoms worsen.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+[33m{
+  "crc": "no",
+  "confidence": "high"
+}<|im_end|>[0m
+[34m0.09.845.855[0m [32mI [0m[32mJust completed: Patient: 5, sequence   4 of   5, prompt:  104 tokens, response:   19 tokens, time:  0.44 seconds, speed 277.08 t/s[0m
+
+[34m0.09.846.100[0m [32mI [0mmain: clearing the KV cache
+[34m0.09.846.255[0m [32mI [0m
+[34m0.09.846.257[0m [32mI [0m[35mrun parameters as of 2026-12-09 08:25:02[0m
+[34m0.09.846.257[0m [32mI [0m
+[34m0.09.846.258[0m [32mI [0mmain: n_parallel = 1, n_sequences = 5, cont_batching = 1, system tokens = 853
+[34m0.09.846.258[0m [32mI [0mExternal prompt file: [32m./brian_testing/crc_free_text/example_inputs.txt[0m
+[34m0.09.846.259[0m [32mI [0mModel and path used:  [32m/Users/brianjohnson/Downloads/models_gguf/Qwen3.6-35B-A3B-UD-Q6_K.gguf[0m
+
+[34m0.09.846.259[0m [32mI [0mTotal prompt tokens:    522, speed: 70.06 t/s
+[34m0.09.846.260[0m [32mI [0mTotal gen tokens:       404, speed: 54.22 t/s
+[34m0.09.846.260[0m [32mI [0mTotal speed (AVG):           speed: 124.28 t/s
+[34m0.09.846.260[0m [32mI [0mCache misses:             0
+[34m0.09.846.260[0m [32mI [0m
+
+

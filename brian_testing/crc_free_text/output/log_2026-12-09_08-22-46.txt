@@ -1,0 +1,3 @@
+[34m0.02.299.350[0m [32mI [0mcmn          init: llama threadpool init, n_threads = 8
+[34m0.02.360.329[0m [32mI [0m[32mNow printing the external prompt file ./brian_testing/crc_free_text/example_inputs.txt[0m
+

@@ -13,24 +13,55 @@
 --file ./brian_testing/crc_free_text/example_inputs.txt \
 --promptFormat gemma4
 
-
+# Qwen 4
 ./build/bin/llama-data-extraction \
--m ~/Downloads/models_gguf/gemma-4-31B_q4_0-it.gguf \
--sysf ./system_prompts/gemma4/crc_free_text.txt \
---grammar-file ./grammars/crc_free_text_gemma4.gbnf \
+-m ~/Downloads/models_gguf/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf \
+-sysf ./system_prompts/qwen4-thinking/crc_free_text.txt \
+--grammar-file ./grammars/v2/crc_free_text-qwen-thinking.gbnf \
+--n-predict 4096 \
+--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+--ctx-size 8192 \
 --no-escape \
 --sequences 5 --parallel 1 \
 --temp 0 --saveInput \
 --IDfile ./brian_testing/crc_free_text/example_IDs.txt \
 --outDir ./brian_testing/crc_free_text/output \
 --file ./brian_testing/crc_free_text/example_inputs.txt \
---promptFormat gemma4
+--promptFormat qwen-thinking
 
-# Qwen
+
+
+
+./build/bin/llama-data-extraction \
+-m ~/Downloads/models_gguf/gemma-4-31B_q4_0-it.gguf \
+-sysf ./system_prompts/gemma4-nonThinking/crc_free_text.txt \
+--grammar-file ./grammars/v2/crc_free_text-nonThinking.gbnf \
+--no-escape \
+--sequences 5 --parallel 1 \
+--temp 0 --saveInput \
+--IDfile ./brian_testing/crc_free_text/example_IDs.txt \
+--outDir ./brian_testing/crc_free_text/output \
+--file ./brian_testing/crc_free_text/example_inputs.txt \
+--promptFormat gemma4-nonThinking
+
+# Med-gemma 2
+./build/bin/llama-data-extraction \
+-m ~/Downloads/models_gguf/medgemma-2-26B-A4B-it-UD-Q8_K_XL.gguf \
+-sysf ./system_prompts/gemma4-thinking/crc_free_text_rerun.txt \
+--grammar-file ./grammars/v2/crc_free_text-gemma-thinking.gbnf \
+--no-escape \
+--sequences 5 --parallel 1 \
+--temp 0 --saveInput \
+--IDfile ./brian_testing/crc_free_text/example_IDs.txt \
+--outDir ./brian_testing/crc_free_text/output \
+--file ./brian_testing/crc_free_text/example_inputs.txt \
+--promptFormat gemma4-thinking
+
+# Qwen 3
 ./build/bin/llama-data-extraction \
 -m ~/Downloads/models_gguf/Qwen3.6-35B-A3B-UD-Q6_K.gguf \
--sysf ./system_prompts/qwen/crc_free_text.txt \
---grammar-file ./grammars/crc_free_text_qwen3.gbnf \
+-sysf ./system_prompts/qwen3.6-nonThinking/crc_free_text.txt \
+--grammar-file ./grammars/v2/crc_free_text-nonThinking.gbnf \
 --n-predict 1000 \
 --ctx-size 4096 \
 --no-escape \
@@ -39,5 +70,5 @@
 --IDfile ./brian_testing/crc_free_text/example_IDs.txt \
 --outDir ./brian_testing/crc_free_text/output \
 --file ./brian_testing/crc_free_text/example_inputs.txt \
---promptFormat qwen
+--promptFormat qwen-nonThinking
 
